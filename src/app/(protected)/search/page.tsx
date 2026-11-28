@@ -26,8 +26,8 @@ const SearchResultsPage = async ({ searchParams }: SearchResultsPageProps) => {
               TV Shows
             </Heading>
             <MovieCardGrid>
-              {tv.map((tv) => (
-                <PageMovieCard key={tv.id} {...tv} />
+              {tv.map((tv, index) => (
+                <PageMovieCard index={index} key={tv.id} {...tv} />
               ))}
             </MovieCardGrid>
           </>
@@ -38,8 +38,8 @@ const SearchResultsPage = async ({ searchParams }: SearchResultsPageProps) => {
               Movies
             </Heading>
             <MovieCardGrid>
-              {movie.map((movie) => (
-                <PageMovieCard key={movie.id} {...movie} />
+              {movie.map((movie, index) => (
+                <PageMovieCard index={index} key={movie.id} {...movie} />
               ))}
             </MovieCardGrid>
           </>
