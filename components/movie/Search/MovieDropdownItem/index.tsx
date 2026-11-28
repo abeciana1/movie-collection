@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { format } from "date-fns"
 
-interface MovieDropdownItemProps {
+export interface MovieDropdownItemProps {
   id: number;
   title: string;
   poster_path: string | null;
