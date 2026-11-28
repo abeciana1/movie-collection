@@ -10,7 +10,7 @@ export const PageMovieCard = ({
   release_date,
 }: MovieDropdownItemProps) => {
   return (
-    <Link href={`/movie/${id}`} className="w-fit mx-auto">
+    <Link href={`/movie/${id}`} className="w-fit relative mx-auto">
       <Image
         src={
           poster_path
@@ -20,6 +20,7 @@ export const PageMovieCard = ({
         alt={`${title} - Movie Poster`}
         width={150}
         height={225}
+        className="mx-auto"
       />
       <div className="text-center">
         <p className="font-semibold">{title}</p>
