@@ -13,8 +13,6 @@ const SearchResultsPage = async ({ searchParams }: SearchResultsPageProps) => {
   const { tv = [], movie = [] } = Object.groupBy(results, (result) =>
     result.media_type === "tv" ? "tv" : "movie",
   );
-  console.log({ tv });
-  console.log({ movie });
   return (
     <div>
       <Heading level={1}>
