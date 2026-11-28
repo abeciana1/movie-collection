@@ -23,7 +23,7 @@ import { GenreCard } from "./GenreCard"
 import { genreSection } from "./GenreSection.variants"
 import { SectionWrapper } from "@/components/movie/Sections/SectionWrapper"
 
-const genreImages = [
+export const genreImages = [
   { name: "Action", image: ActionImg },
   { name: "Adventure", image: AdventureImg },
   { name: "Animation", image: AnimationImg },
@@ -47,7 +47,7 @@ const genreImages = [
   { name: "Sport", image: SportImg }
 ]
 
-interface GenreSectionProps {
+export interface GenreSectionProps {
   wrap?: boolean;
 }
 
