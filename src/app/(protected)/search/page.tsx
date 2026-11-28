@@ -2,6 +2,18 @@ import { Heading } from "@/components/ui/Heading";
 import { searchTMDB } from "@/lib/tmdb/search";
 import { MovieCardGrid } from "@/components/movie/Sections/MovieCardGrid";
 import { PageMovieCard } from "@/components/movie/Search/PageMovieCard";
+import type { Metadata } from "next"
+
+type Prop = {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}
+
+export const generateMetadata = async ({ searchParams }: Prop): Promise<Metadata> => {
+  const { query } = await searchParams;
+  return {
+    title: `Search Results for: ${query}`,
+  };
+};
 
 interface SearchResultsPageProps {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
