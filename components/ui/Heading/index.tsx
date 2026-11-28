@@ -12,6 +12,33 @@ interface HeadingProps extends VariantProps<typeof headingVariants> {
   level?: HeadingLevel;
 }
 
+const levelDefaults: Record<HeadingLevel, VariantProps<typeof headingVariants>> = {
+  1: {
+    bold: true,
+    fontSize: "6xl"
+  },
+  2: {
+    bold: true,
+    fontSize: "5xl"
+  },
+  3: {
+    bold: true,
+    fontSize: "4xl"
+  },
+  4: {
+    bold: true,
+    fontSize: "3xl"
+  },
+  5: {
+    bold: true,
+    fontSize: "2xl"
+  },
+  6: {
+    bold: true,
+    fontSize: "xl"
+  }
+}
+
 export const Heading = ({
   children,
   className,
@@ -20,7 +47,7 @@ export const Heading = ({
 }: HeadingProps) => {
   const HeadingTag = `h${level}` as keyof JSX.IntrinsicElements;
   return (
-    <HeadingTag className={cn(headingVariants(variantProps), className)}>
+    <HeadingTag className={cn(headingVariants({ ...levelDefaults[level], ...variantProps}), className)}>
       {children}
     </HeadingTag>
   );
