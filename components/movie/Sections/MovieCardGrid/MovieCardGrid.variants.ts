@@ -1,0 +1,1 @@
+export const movieCardGridVariants = "grid col-auto"
