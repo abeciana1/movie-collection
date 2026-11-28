@@ -3,12 +3,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { format } from "date-fns";
 
+interface PageMovieCardProps extends MovieDropdownItemProps {
+  index: number;
+}
+
 export const PageMovieCard = ({
   id,
   title,
   poster_path,
   release_date,
-}: MovieDropdownItemProps) => {
+  index
+}: PageMovieCardProps) => {
   return (
     <Link href={`/movie/${id}`} className="w-fit relative mx-auto">
       <Image
@@ -21,6 +26,7 @@ export const PageMovieCard = ({
         width={150}
         height={225}
         className="mx-auto"
+        loading={index < 7 ? "eager" : "lazy"}
       />
       <div className="text-center">
         <p className="font-semibold">{title}</p>
