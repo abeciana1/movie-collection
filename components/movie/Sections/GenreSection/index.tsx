@@ -63,9 +63,9 @@ export const GenreSection = ({
       ctaShowArrow
     >
       <section className={genreSection({ wrap })}>
-        {genreImages.map(({ name, image }) => {
+        {genreImages.map(({ name, image }, index) => {
           return (
-            <GenreCard key={name} name={name} image={image} />
+            <GenreCard key={name} name={name} image={image} index={index} offerLazy />
           )
         })}
       </section>

@@ -12,7 +12,7 @@ const GenresPage = () => {
     <section className={genreSection({ wrap: true })}>
       {genreImages.map(({ name, image }, index) => {
         return (
-          <GenreCard key={name} name={name} image={image} index={index} />
+          <GenreCard key={name} name={name} image={image} index={index} offerLazy={false} />
         )
       })}
     </section>
