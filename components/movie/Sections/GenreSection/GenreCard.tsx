@@ -9,9 +9,10 @@ interface GenreCardProps {
     height: number;
     width: number;
   };
+  index: number;
 }
 
-export const GenreCard = ({ name, image }: GenreCardProps) => {
+export const GenreCard = ({ name, image, index }: GenreCardProps) => {
   return (
     <Link
       href={`/genre/${name.toLowerCase()}`}
@@ -24,6 +25,7 @@ export const GenreCard = ({ name, image }: GenreCardProps) => {
           width={178}
           height={100}
           className="h-full w-full object-cover"
+          loading={index < 6 ? "eager" : "lazy"}
         />
       </div>
 
