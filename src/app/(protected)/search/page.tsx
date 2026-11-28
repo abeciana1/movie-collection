@@ -21,16 +21,20 @@ const SearchResultsPage = async ({
         fontSize="6xl"
       >Search Results for: <span className="italic">&ldquo;{query}&ldquo;</span></Heading>
       <section className="">
-        <Heading
-          level={2}
-          bold
-          fontSize="4xl"
-        >TV Shows</Heading>
-        <Heading
-          level={2}
-          bold
-          fontSize="4xl"
-        >Movies</Heading>
+        {tv.length > 0 && (
+          <Heading
+            level={2}
+            bold
+            fontSize="4xl"
+          >TV Shows</Heading>
+        )}
+        {movie.length > 0 && (
+          <Heading
+            level={2}
+            bold
+            fontSize="4xl"
+          >Movies</Heading>
+        )}
       </section>
     </div>
   );
