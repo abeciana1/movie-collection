@@ -12,16 +12,18 @@ export default function ProtectedLayout({ children, fullWidth }: LayoutProps<"/"
   return (
     <ThemeProvider>
       <HeaderBar />
-      <div className="flex gap-6">
-        <SidebarNavigation/>
-        <main className="min-w-0 flex-1">
-          <div className="mx-auto w-full max-w-wide px-4 md:px-5 lg:pl-0 lg:pr-5">
-            {children}
-          </div>
-        </main>
-      </div>
-      <div className="mx-auto w-full max-w-wide px-4 md:px-5 lg:pr-5">
-        {fullWidth}
+      <div className="pb-20 lg:pb-0">
+        <div className="flex gap-6">
+          <SidebarNavigation/>
+          <main className="min-w-0 flex-1">
+            <div className="mx-auto w-full max-w-wide px-4 md:px-5 lg:pl-0 lg:pr-5">
+              {children}
+            </div>
+          </main>
+        </div>
+        <div className="mx-auto w-full max-w-wide px-4 md:px-5 lg:pr-5">
+          {fullWidth}
+        </div>
       </div>
       <MobileNavigation />
     </ThemeProvider>
