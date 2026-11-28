@@ -1,1 +1,1 @@
-export const movieCardGridVariants = "grid col-auto"
+export const movieCardGridVariants = "grid grid-cols-4 gap-6"
