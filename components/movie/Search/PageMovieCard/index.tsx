@@ -10,7 +10,7 @@ export const PageMovieCard = ({
   release_date,
 }: MovieDropdownItemProps) => {
   return (
-    <Link href={`/movie/${id}`}>
+    <Link href={`/movie/${id}`} className="w-fit">
       <Image
         src={
           poster_path
