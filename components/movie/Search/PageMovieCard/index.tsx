@@ -18,10 +18,10 @@ export const PageMovieCard = ({
             : "/path/to/poster.jpg"
         }
         alt={`${title} - Movie Poster`}
-        width={50}
-        height={75}
+        width={150}
+        height={225}
       />
-      <div>
+      <div className="text-center">
         <p className="font-semibold">{title}</p>
         <p>{release_date ? format(new Date(release_date), "yyyy") : ""}</p>
       </div>
