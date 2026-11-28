@@ -2,7 +2,6 @@ import { cn } from "@/lib/utils";
 import { headingVariants } from "./Heading.variants";
 import type { JSX, ReactNode } from "react";
 import type { VariantProps } from "class-variance-authority";
-import { variantProps } from "motion/react";
 
 type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 
