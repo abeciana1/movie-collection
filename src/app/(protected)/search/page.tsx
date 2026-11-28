@@ -32,7 +32,7 @@ const SearchResultsPage = async ({
           >Movies</Heading>
         )}
         {tv.length === 0 && movie.length === 0 && (
-          <Heading>No results found for &ldquo;{query}&rdquo;.</Heading>
+          <Heading level={2} fontSize="4xl">No results found for &ldquo;{query}&rdquo;.</Heading>
         )}
       </section>
     </div>
