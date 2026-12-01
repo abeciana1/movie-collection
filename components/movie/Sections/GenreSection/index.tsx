@@ -14,37 +14,31 @@ import MysteryImg from "@/public/mystery.webp"
 import WesternImg from "@/public/western.webp"
 import WarImg from "@/public/war.webp"
 import MusicImg from "@/public/music.webp"
-import MusicalImg from "@/public/musical.webp"
 import HistoryImg from "@/public/history.webp"
 import CrimeImg from "@/public/crime.webp"
-import BiographyImg from "@/public/biography.webp"
-import SportImg from "@/public/sports.webp"
 import { GenreCard } from "./GenreCard"
 import { genreSection } from "./GenreSection.variants"
 import { SectionWrapper } from "@/components/movie/Sections/SectionWrapper"
 
 export const genreImages = [
-  { name: "Action", image: ActionImg },
-  { name: "Adventure", image: AdventureImg },
-  { name: "Animation", image: AnimationImg },
-  { name: "Comedy", image: ComedyImg },
-  { name: "Documentary", image: DocumentaryImg },
-  { name: "Drama", image: DramaImg },
-  { name: "Fantasy", image: FantasyImg },
-  { name: "Horror", image: HorrorImg },
-  { name: "Sci-Fi", image: SciFiImg },
-  { name: "Thriller", image: ThrillerImg },
-  { name: "Family", image: FamilyImg },
-  { name: "Romance", image: RomanceImg },
-  { name: "Mystery", image: MysteryImg },
-  { name: "Western", image: WesternImg },
-  { name: "War", image: WarImg },
-  { name: "Music", image: MusicImg },
-  { name: "Musical", image: MusicalImg },
-  { name: "History", image: HistoryImg },
-  { name: "Crime", image: CrimeImg },
-  { name: "Biography", image: BiographyImg },
-  { name: "Sport", image: SportImg }
+  { id: 28, name: "Action", image: ActionImg },
+  { id: 12, name: "Adventure", image: AdventureImg },
+  { id: 16, name: "Animation", image: AnimationImg },
+  { id: 35, name: "Comedy", image: ComedyImg },
+  { id: 99, name: "Documentary", image: DocumentaryImg },
+  { id: 18, name: "Drama", image: DramaImg },
+  { id: 14, name: "Fantasy", image: FantasyImg },
+  { id: 27, name: "Horror", image: HorrorImg },
+  { id: 878, name: "Sci-Fi", image: SciFiImg },
+  { id: 53, name: "Thriller", image: ThrillerImg },
+  { id: 10751, name: "Family", image: FamilyImg },
+  { id: 10749, name: "Romance", image: RomanceImg },
+  { id: 9648, name: "Mystery", image: MysteryImg },
+  { id: 37, name: "Western", image: WesternImg },
+  { id: 10752, name: "War", image: WarImg },
+  { id: 10402, name: "Music", image: MusicImg },
+  { id: 36, name: "History", image: HistoryImg },
+  { id: 80, name: "Crime", image: CrimeImg },
 ]
 
 export interface GenreSectionProps {
@@ -63,9 +57,9 @@ export const GenreSection = ({
       ctaShowArrow
     >
       <section className={genreSection({ wrap })}>
-        {genreImages.map(({ name, image }, index) => {
+        {genreImages.map(({ id, name, image }, index) => {
           return (
-            <GenreCard key={name} name={name} image={image} index={index} offerLazy />
+            <GenreCard key={id} name={name} image={image} index={index} offerLazy />
           )
         })}
       </section>
