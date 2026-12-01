@@ -26,7 +26,7 @@ export const GenreCard = ({ name, image, index, offerLazy = true }: GenreCardPro
           width={178}
           height={100}
           className="h-full w-full object-cover"
-          loading={offerLazy ? "lazy" : index < 6 ? "eager" : "lazy"}
+          loading={offerLazy ? "lazy" : index ? "eager" : "lazy"}
         />
       </div>
 
