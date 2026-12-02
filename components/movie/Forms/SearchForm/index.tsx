@@ -13,7 +13,6 @@ import {
 import { Search } from "lucide-react";
 import useMovieSearch from "@/hooks/movie/useMovieSearch"
 import { useState, useRef } from "react"
-import logger from "@/lib/helpers/logger"
 import { Popover, PopoverContent, PopoverHeader, PopoverTitle } from "@/components/ui/popover"
 import type { SearchResult } from "@/types/api-response/movie"
 import { MovieDropdownItem } from "@/components/movie/Search/MovieDropdownItem"
@@ -55,30 +54,12 @@ export const SearchForm = () => {
           </FieldGroup>
         </form>
         <Popover open={searchQuery.length > 2}>
-          {data && (
-            <SearchFormResults
-              results={data?.joint ?? []}
-              searchQuery={searchQuery}
-              anchorRef={anchorRef}
-              status={"success"}
-            />
-          )}
-          {isLoading && (
-            <SearchFormResults
-              results={[]}
-              searchQuery={searchQuery}
-              anchorRef={anchorRef}
-              status={"loading"}
-            />
-          )}
-          {error && (
-            <SearchFormResults
-              results={[]}
-              searchQuery={searchQuery}
-              anchorRef={anchorRef}
-              status={"error"}
-            />
-          )}
+          <SearchFormResults
+            results={error || isLoading ? [] : (data?.joint ?? [])}
+            searchQuery={searchQuery}
+            anchorRef={anchorRef}
+            status={error ? "error" : isLoading || !data ? "loading" : "success"}
+          />
         </Popover>
       </search>
     </>
@@ -111,7 +92,7 @@ export const SearchFormResults = ({
         )}
       </PopoverHeader>
 
-      <ul className="space-y-4">
+      <ul className="flex flex-col gap-4">
         {results.map((result) => (
           <li key={result.id}>
             <MovieDropdownItem
