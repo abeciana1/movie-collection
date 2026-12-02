@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { format } from "date-fns";
+import PlaceholderPortrait from "@/public/placeholder-portrait.png";
 
 export interface MovieDropdownItemProps {
   id: number;
@@ -21,7 +22,7 @@ export const MovieDropdownItem = ({
         src={
           poster_path
             ? `https://media.themoviedb.org/t/p/original/${poster_path}`
-            : "/path/to/poster.jpg"
+            : PlaceholderPortrait.src
         }
         alt={`${title} - Movie Poster`}
         width={50}
