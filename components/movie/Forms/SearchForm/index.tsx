@@ -104,6 +104,7 @@ export const SearchFormResults = ({
               poster_path={result.poster_path}
               release_date={result.release_date}
               setSearchQuery={setSearchQuery}
+              movie_type={result.media_type}
             />
           </li>
         ))}
