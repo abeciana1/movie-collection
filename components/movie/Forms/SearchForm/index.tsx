@@ -59,6 +59,7 @@ export const SearchForm = () => {
             searchQuery={searchQuery}
             anchorRef={anchorRef}
             status={error ? "error" : isLoading || !data ? "loading" : "success"}
+            setSearchQuery={setSearchQuery}
           />
         </Popover>
       </search>
@@ -71,13 +72,15 @@ interface SearchFormResultsProps {
   searchQuery: string;
   anchorRef: React.RefObject<HTMLDivElement | null>;
   status: "loading" | "error" | "success";
+  setSearchQuery: (query: string) => void;
 }
 
 export const SearchFormResults = ({
   results,
   searchQuery,
   anchorRef,
-  status
+  status,
+  setSearchQuery
 }: SearchFormResultsProps) => {
   return (
     <PopoverContent anchor={anchorRef} align="start" initialFocus={false} className="max-h-96 overflow-auto w-(--anchor-width)">
@@ -100,6 +103,7 @@ export const SearchFormResults = ({
               title={result.title}
               poster_path={result.poster_path}
               release_date={result.release_date}
+              setSearchQuery={setSearchQuery}
             />
           </li>
         ))}
