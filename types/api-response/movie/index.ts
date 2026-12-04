@@ -39,6 +39,74 @@ export interface TMDBMovie {
   // genreIds: number[];
 }
 
+export interface TmdbMovieDetails {
+  id: number;
+  title: string;
+  original_title: string;
+  overview: string;
+  tagline: string | null;
+  status: string;
+  poster_path: string | null;
+  backdrop_path: string | null;
+  release_date: string;
+  runtime: number | null;
+  genres: { id: number; name: string }[];
+  belongs_to_collection: TmdbMovieBelongsToCollection;
+  homepage: string | null;
+  "watch/providers": {
+    results: {
+      rent: TmdbWatchProvider[];
+      buy: TmdbWatchProvider[];
+      flatrate: TmdbWatchProvider[];
+    }
+  };
+  credits: {
+    cast: TmdbCastMember[];
+  };
+  videos: {
+    results: TmdbVideos[];
+  };
+  images: {
+    logos: TmdbLogo[];
+  }
+}
+
+interface TmdbMovieBelongsToCollection {
+  id: number;
+  name: string;
+  poster_path: string | null;
+  backdrop_path: string | null;
+}
+
+interface TmdbWatchProvider {
+  logo_path: string;
+  provider_id: number;
+  provider_name: string;
+  display_priority: number;
+}
+
+interface TmdbCastMember {
+  gender: 0 | 1;
+  id: number;
+  name: string;
+  profile_path: string | null;
+  character: string;
+}
+
+interface TmdbLogo {
+  aspect_ratio: number;
+  file_path: string;
+  height: number;
+  iso_639_1: string | null;
+  width: number;
+}
+
+interface TmdbVideos {
+  name: string;
+  site: string;
+  key: string;
+}
+
 export interface TMDBTV {
   id: number;
   title: string;
