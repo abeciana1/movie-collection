@@ -8,6 +8,7 @@ export interface MovieDropdownItemProps {
   title: string;
   poster_path: string | null;
   release_date: string | null;
+  setSearchQuery: (query: string) => void;
 }
 
 export const MovieDropdownItem = ({
@@ -15,9 +16,10 @@ export const MovieDropdownItem = ({
   title,
   poster_path,
   release_date,
+  setSearchQuery
 }: MovieDropdownItemProps) => {
   return (
-    <Link href={`/movie/${id}`} className="flex items-center gap-4">
+    <Link href={`/movie/${id}`} onClick={() => setSearchQuery("")} className="flex items-center gap-4">
       <Image
         src={
           poster_path
