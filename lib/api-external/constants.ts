@@ -20,6 +20,7 @@ export const API_EXTERNAL = {
     envVarName: "TMDB_API_KEY_URL",
     basePath: "/3/",
     endpoints: {
+      movie: "movie",
       search: {
         movie: "search/movie",
         tv: "search/tv",
