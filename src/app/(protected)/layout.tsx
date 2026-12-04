@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import { SidebarNavigation } from "@/components/movie/SidebarNavigation";
 import { MobileNavigation } from "@/components/movie/MobileNavigation";
+import { SidebarNavigationLoading } from "@/components/movie/SidebarNavigation/SidebarNavigation.loading";
+import { Suspense } from "react"
 
 export const metadata: Metadata = {
   title: "Reelhouse",
@@ -14,7 +16,9 @@ export default function ProtectedLayout({ children, fullWidth }: LayoutProps<"/"
       <HeaderBar />
       <div className="pb-20 lg:pb-0">
         <div className="flex gap-6">
-          <SidebarNavigation/>
+          <Suspense fallback={<SidebarNavigationLoading />}>
+            <SidebarNavigation/>
+          </Suspense>
           <main className="min-w-0 flex-1">
             <div className="mx-auto w-full max-w-wide px-4 md:px-5 lg:pl-0 lg:pr-5">
               {children}
