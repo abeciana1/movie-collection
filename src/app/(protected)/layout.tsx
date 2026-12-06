@@ -5,6 +5,7 @@ import { SidebarNavigation } from "@/components/movie/SidebarNavigation";
 import { MobileNavigation } from "@/components/movie/MobileNavigation";
 import { SidebarNavigationLoading } from "@/components/movie/SidebarNavigation/SidebarNavigation.loading";
 import { Suspense } from "react"
+import { MobileNavigationLoading } from "@/components/movie/MobileNavigation/MobileNavigation.loading";
 
 export const metadata: Metadata = {
   title: "Reelhouse",
@@ -29,7 +30,9 @@ export default function ProtectedLayout({ children, fullWidth }: LayoutProps<"/"
           {fullWidth}
         </div>
       </div>
-      <MobileNavigation />
+      <Suspense fallback={<MobileNavigationLoading />}>
+        <MobileNavigation />
+      </Suspense>
     </ThemeProvider>
   );
 }
