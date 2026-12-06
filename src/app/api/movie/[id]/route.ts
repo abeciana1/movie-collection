@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { ApiError } from "@/lib/api-external/types";
 import { getMovieDetailsTMDB } from "@/lib/tmdb/movie";
+import logger from "@/lib/helpers/logger"
 
 export async function GET(
   _request: Request,
@@ -18,6 +19,8 @@ export async function GET(
 
   try {
     const movie = await getMovieDetailsTMDB(movieId);
+    logger("log", `Fetched movie details for ID: ${movieId}`);
+    logger("log", "Movie details:", movie);
     return NextResponse.json(movie);
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) {
