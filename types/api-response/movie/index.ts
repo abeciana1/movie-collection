@@ -55,10 +55,12 @@ export interface TmdbMovieDetails {
   homepage: string | null;
   "watch/providers": {
     results: {
-      rent: TmdbWatchProvider[];
-      buy: TmdbWatchProvider[];
-      flatrate: TmdbWatchProvider[];
-    }
+      US: {
+        rent: TmdbWatchProvider[];
+        buy: TmdbWatchProvider[];
+        flatrate: TmdbWatchProvider[];
+      };
+    };
   };
   credits: {
     cast: TmdbCastMember[];
@@ -85,12 +87,13 @@ interface TmdbWatchProvider {
   display_priority: number;
 }
 
-interface TmdbCastMember {
+export interface TmdbCastMember {
   gender: 0 | 1;
   id: number;
   name: string;
   profile_path: string | null;
   character: string;
+  known_for_department: string;
 }
 
 interface TmdbLogo {
