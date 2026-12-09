@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { ApiError } from "@/lib/api-external/types";
 import { getMovieDetailsTMDB } from "@/lib/tmdb/movie";
-import logger from "@/lib/helpers/logger"
+import type { TmdbCastMember } from "@/types/api-response/movie"
 
 export async function GET(
   _request: Request,
@@ -19,9 +19,29 @@ export async function GET(
 
   try {
     const movie = await getMovieDetailsTMDB(movieId);
-    logger("log", `Fetched movie details for ID: ${movieId}`);
-    logger("log", "Movie details:", movie);
-    return NextResponse.json(movie);
+    const credits = movie.credits.cast.filter((castMember: TmdbCastMember) => {
+      return castMember.known_for_department === "Acting";
+    });
+    const movieResponse = {
+      backdrop_path: movie.backdrop_path,
+      title: movie.title,
+      original_title: movie.original_title,
+      overview: movie.overview,
+      tagline: movie.tagline,
+      id: movie.id,
+      release_date: movie.release_date,
+      poster_path: movie.poster_path,
+      runtime: movie.runtime,
+      genres: movie.genres,
+      belongs_to_collection: movie.belongs_to_collection,
+      homepage: movie.homepage,
+      "watch/providers": movie["watch/providers"].results.US,
+      status: movie.status,
+      credits,
+      videos: movie.videos,
+      images: movie.images.logos,
+    };
+    return NextResponse.json(movieResponse);
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) {
       return NextResponse.json({ message: "Movie not found." }, { status: 404 });
