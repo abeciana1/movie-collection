@@ -73,14 +73,14 @@ export interface TmdbMovieDetails {
   }
 }
 
-interface TmdbMovieBelongsToCollection {
+export interface TmdbMovieBelongsToCollection {
   id: number;
   name: string;
   poster_path: string | null;
   backdrop_path: string | null;
 }
 
-interface TmdbWatchProvider {
+export interface TmdbWatchProvider {
   logo_path: string;
   provider_id: number;
   provider_name: string;
@@ -96,7 +96,7 @@ export interface TmdbCastMember {
   known_for_department: string;
 }
 
-interface TmdbLogo {
+export interface TmdbLogo {
   aspect_ratio: number;
   file_path: string;
   height: number;
@@ -104,7 +104,7 @@ interface TmdbLogo {
   width: number;
 }
 
-interface TmdbVideos {
+export interface TmdbVideos {
   name: string;
   site: string;
   key: string;
