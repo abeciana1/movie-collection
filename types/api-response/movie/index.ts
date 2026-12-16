@@ -100,8 +100,11 @@ export interface TmdbLogo {
   aspect_ratio: number;
   file_path: string;
   height: number;
-  iso_639_1: string | null;
+  iso_639_1: string | null; // language
   width: number;
+  iso_3166_1: string | null; // country
+  vote_average: number; // rating
+  vote_count: number; // number of votes
 }
 
 export interface TmdbVideos {
