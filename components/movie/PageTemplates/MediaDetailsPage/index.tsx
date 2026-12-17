@@ -37,7 +37,8 @@ export const MediaDetailsPage = ({
   homepage,
   credits,
   videos,
-BackdropHeader}: MediaDetailsPageProps) => {
+  images,
+}: MediaDetailsPageProps) => {
   const bestLogo = getBestLogo(images);
   return (
     <div>
