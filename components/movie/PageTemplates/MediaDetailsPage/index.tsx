@@ -19,7 +19,8 @@ interface MediaDetailsPageProps {
   credits: TmdbCastMember[];
   videos: TmdbVideos[];
   logos: TmdbLogo[];
-  backdrops: TmdbLogo[]; 
+  backdrops: TmdbLogo[];
+  rating: string;
 }
 
 export const MediaDetailsPage = ({
