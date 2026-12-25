@@ -1,5 +1,6 @@
 import Image from "next/image";
 import ProjectorPlaceholder from "@/public/Projector.png"
+import { cn } from "@/lib/utils";
 
 interface BackdropImageProps {
   backdropPath: string | null;
@@ -17,14 +18,12 @@ export const BackdropImage = ({
   return (
     <>
       <Image
-        src={backdropPath ? `https://media.themoviedb.org/t/p/original/${backdropPath}` : ProjectorPlaceholder.src}
+        src={backdropPath || ProjectorPlaceholder.src}
         alt={altText || "Placeholder of an old style projector playing"}
         fill
-        className={className}
+        className={cn("object-cover object-center", className)}
         priority={preload}
         sizes="100vw"
-        objectFit="cover"
-        objectPosition="center"
       />
     </>
   )
