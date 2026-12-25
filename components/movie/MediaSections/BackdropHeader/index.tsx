@@ -1,6 +1,6 @@
-// import PlaceholderPortrait from "@/public/placeholder-portrait.png";
 import { BackdropImage } from "./BackdropImage"
 import { BackdropOverlay } from "./BackdropOverlay"
+import { MediaPoster } from "./MediaPoster"
 import { getPrimaryBackdrop } from "@/lib/media-filters/get-primary-backdrop"
 import type { TmdbLogo } from "@/types/api-response/movie";
 import { getTmdbImageUrl } from "@/lib/media-filters/get-tmdb-image-url";
@@ -37,6 +37,14 @@ export const BackdropHeader = ({
           preload
         />
         <BackdropOverlay />
+      </div>
+      <div className="relative z-10 flex min-h-96 items-end gap-12 px-12">
+        <MediaPoster
+          posterPath={poster_path}
+          title={title}
+          sizes="(max-width: 768px) 128px, 224px"
+          className="w-32 translate-y-10 border border-white/70 shadow-xl md:w-56"
+        />
       </div>
     </section>
   )
