@@ -22,7 +22,6 @@ interface MediaDetailsPageProps {
 }
 
 export const MediaDetailsPage = ({
-  id,
   title,
   original_title,
   overview,
@@ -38,7 +37,7 @@ export const MediaDetailsPage = ({
   credits,
   videos,
   images,
-}: MediaDetailsPageProps) => {
+}: Omit<MediaDetailsPageProps, "id">) => {
   const bestLogo = getBestLogo(images);
   return (
     <div>
@@ -50,8 +49,6 @@ export const MediaDetailsPage = ({
         release_date={release_date}
         logo_path={bestLogo?.file_path || null}
         poster_path={poster_path}
-        status={status}
-        tagline={tagline}
       />
     </div>
   );
