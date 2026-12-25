@@ -1,7 +1,8 @@
-import PlaceholderPortrait from "@/public/placeholder-portrait.png";
+// import PlaceholderPortrait from "@/public/placeholder-portrait.png";
 import { BackdropImage } from "./BackdropImage"
 import { getPrimaryBackdrop } from "@/lib/media-filters/get-primary-backdrop"
 import type { TmdbLogo } from "@/types/api-response/movie";
+import { getTmdbImageUrl } from "@/lib/media-filters/get-tmdb-image-url";
 
 interface BackdropHeaderProps {
   backdrop_path: string | null;
@@ -25,13 +26,16 @@ export const BackdropHeader = ({
   backdrops,
 }: BackdropHeaderProps) => {
   const primaryBackdrop = getPrimaryBackdrop({ backdrop: backdrop_path, backdrops });
+  const primaryBackdropUrl = getTmdbImageUrl(primaryBackdrop, "w1280");
   return (
-    <>
-      <BackdropImage
-        backdropPath={primaryBackdrop}
-        altText={title || original_title}
-        preload
-      />
-    </>
+    <section className="relative min-h-96 w-full">
+      <div className="absolute inset-0 overflow-hidden rounded-2xl">
+        <BackdropImage
+          backdropPath={primaryBackdropUrl}
+          altText={title || original_title}
+          preload
+        />
+      </div>
+    </section>
   )
 };
