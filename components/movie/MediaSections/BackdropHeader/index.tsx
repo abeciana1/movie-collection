@@ -1,5 +1,6 @@
 // import PlaceholderPortrait from "@/public/placeholder-portrait.png";
 import { BackdropImage } from "./BackdropImage"
+import { BackdropOverlay } from "./BackdropOverlay"
 import { getPrimaryBackdrop } from "@/lib/media-filters/get-primary-backdrop"
 import type { TmdbLogo } from "@/types/api-response/movie";
 import { getTmdbImageUrl } from "@/lib/media-filters/get-tmdb-image-url";
@@ -35,6 +36,7 @@ export const BackdropHeader = ({
           altText={title || original_title}
           preload
         />
+        <BackdropOverlay />
       </div>
     </section>
   )
