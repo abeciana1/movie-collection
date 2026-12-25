@@ -53,15 +53,15 @@ export interface TmdbMovieDetails {
   genres: { id: number; name: string }[];
   belongs_to_collection: TmdbMovieBelongsToCollection;
   homepage: string | null;
-  "watch/providers": {
-    results: {
-      US: {
-        rent: TmdbWatchProvider[];
-        buy: TmdbWatchProvider[];
-        flatrate: TmdbWatchProvider[];
-      };
-    };
-  };
+  // "watch/providers": {
+  //   results: {
+  //     US: {
+  //       rent: TmdbWatchProvider[];
+  //       buy: TmdbWatchProvider[];
+  //       flatrate: TmdbWatchProvider[];
+  //     };
+  //   };
+  // };
   credits: {
     cast: TmdbCastMember[];
   };
@@ -80,12 +80,18 @@ export interface TmdbMovieBelongsToCollection {
   backdrop_path: string | null;
 }
 
-export interface TmdbWatchProvider {
-  logo_path: string;
-  provider_id: number;
-  provider_name: string;
-  display_priority: number;
-}
+// export interface TmdbWatchProvider {
+//   rent: TmdbWatchProviderItem[];
+//   flatrate: TmdbWatchProviderItem[];
+//   buy: TmdbWatchProviderItem[];
+// }
+
+// export interface TmdbWatchProviderItem {
+//   logo_path: string;
+//   provider_id: number;
+//   provider_name: string;
+//   display_priority: number;
+// }
 
 export interface TmdbCastMember {
   gender: 0 | 1;

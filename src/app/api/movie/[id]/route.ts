@@ -35,7 +35,7 @@ export async function GET(
       genres: movie.genres,
       belongs_to_collection: movie.belongs_to_collection,
       homepage: movie.homepage,
-      "watch/providers": movie["watch/providers"].results.US,
+      // "watch/providers": movie["watch/providers"].results.US,
       status: movie.status,
       credits,
       videos: movie.videos,
