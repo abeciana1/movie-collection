@@ -22,6 +22,11 @@ export async function GET(
     const credits = movie.credits.cast.filter((castMember: TmdbCastMember) => {
       return castMember.known_for_department === "Acting";
     });
+    const movieRating = movie.release_dates.results.filter(rating => {
+      if (rating.iso_3166_1 === "US") {
+        return rating.release_dates.find(releaseDate => releaseDate.certification);
+      }
+    });
     const movieResponse = {
       backdrop_path: movie.backdrop_path,
       title: movie.title,
@@ -40,7 +45,8 @@ export async function GET(
       credits,
       videos: movie.videos,
       images: movie.images.logos,
-      backdrops: movie.images.backdrops
+      backdrops: movie.images.backdrops,
+      rating: movieRating,
     };
     return NextResponse.json(movieResponse);
   } catch (error) {
