@@ -40,6 +40,7 @@ export async function GET(
       credits,
       videos: movie.videos,
       images: movie.images.logos,
+      backdrops: movie.images.backdrops
     };
     return NextResponse.json(movieResponse);
   } catch (error) {
