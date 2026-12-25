@@ -1,11 +1,21 @@
 import { getMovieDetailsTMDB } from "@/lib/tmdb/movie"
 import logger from "@/lib/helpers/logger"
 import { MediaDetailsPage } from "@/components/movie/PageTemplates/MediaDetailsPage"
+import type { TmdbMovieDetails } from "@/types/api-response/movie";
 
-const MovieDetailPage = async (props: PageProps<"/movie/[id]">) => {
+export const generateStaticParams = async (props: PageProps<"/movie/[id]">) => {
   const { id } = await props.params;
   const movie = await getMovieDetailsTMDB(id);
-  logger("log", "Movie details:", movie.credits);
+
+  return { movie }
+}
+
+interface MovieDetailPageParams {
+  params: Promise<{ movie: TmdbMovieDetails }>
+}
+
+const MovieDetailPage = async ({ params }: MovieDetailPageParams) => {
+  const { movie } = await params;
   return (
     <MediaDetailsPage
       title={movie.title}
