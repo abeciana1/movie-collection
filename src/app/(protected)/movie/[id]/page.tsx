@@ -10,6 +10,14 @@ export const generateStaticParams = async (props: PageProps<"/movie/[id]">) => {
   return { movie }
 }
 
+export const generateMetadata = async ({ params }: MovieDetailPageParams) => {
+  const { movie } = await params;
+  return {
+    title: `Reelhouse | ${movie.title}`,
+    description: movie.overview,
+  };
+}
+
 interface MovieDetailPageParams {
   params: Promise<{ movie: TmdbMovieDetails }>
 }
