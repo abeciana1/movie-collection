@@ -40,6 +40,7 @@ export const MediaDetailsPage = ({
   videos,
   logos,
   backdrops,
+  rating,
 }: MediaDetailsPageProps) => {
   const bestLogo = getBestLogo(logos);
   const logoPath = getTmdbImageUrl(bestLogo?.file_path || null, "original");
@@ -54,6 +55,7 @@ export const MediaDetailsPage = ({
         logo_path={logoPath}
         poster_path={poster_path}
         backdrops={backdrops}
+        rating={rating}
       />
     </div>
   );
