@@ -4,6 +4,7 @@ import { MediaPoster } from "./MediaPoster"
 import { getPrimaryBackdrop } from "@/lib/media-filters/get-primary-backdrop"
 import type { TmdbLogo } from "@/types/api-response/movie";
 import { getTmdbImageUrl } from "@/lib/media-filters/get-tmdb-image-url";
+import { cn } from "@/lib/utils";
 
 interface BackdropHeaderProps {
   backdrop_path: string | null;
@@ -14,6 +15,7 @@ interface BackdropHeaderProps {
   logo_path: string | null;
   poster_path: string | null;
   backdrops: readonly TmdbLogo[];
+  rating: string;
 }
 
 export const BackdropHeader = ({
@@ -29,7 +31,7 @@ export const BackdropHeader = ({
   const primaryBackdrop = getPrimaryBackdrop({ backdrop: backdrop_path, backdrops });
   const primaryBackdropUrl = getTmdbImageUrl(primaryBackdrop, "w1280");
   return (
-    <section className="relative min-h-96 w-full">
+    <section className="relative w-full">
       <div className="absolute inset-0 overflow-hidden rounded-2xl">
         <BackdropImage
           backdropPath={primaryBackdropUrl}
@@ -38,12 +40,24 @@ export const BackdropHeader = ({
         />
         <BackdropOverlay />
       </div>
-      <div className="relative z-10 flex min-h-96 items-end gap-12 px-12">
+      <div
+        className={cn(
+          "relative z-10 flex items-end justify-center md:justify-start",
+          "min-h-72 md:min-h-80 lg:min-h-96",
+          "gap-4 md:gap-6 lg:gap-12",
+          "px-4 md:px-6 lg:px-12",
+        )}
+      >
         <MediaPoster
           posterPath={poster_path}
           title={title}
-          sizes="(max-width: 768px) 128px, 224px"
-          className="w-32 translate-y-10 border border-white/70 shadow-xl md:w-56"
+          sizes="(min-width: 1024px) 224px"
+          className={cn(
+            "w-48 md:w-56 lg:w-56",
+            "translate-y-10",
+            "rounded-xl md:rounded-2xl",
+            "border-2 border-white/70 shadow-xl",
+          )}
         />
       </div>
     </section>
