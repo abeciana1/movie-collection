@@ -70,6 +70,7 @@ export interface TmdbMovieDetails {
   };
   images: {
     logos: TmdbLogo[];
+    backdrops: TmdbLogo[];
   }
 }
 
