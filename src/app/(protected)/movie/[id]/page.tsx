@@ -1,16 +1,17 @@
-import { getMovieDetailsTMDB } from "@/lib/tmdb/movie"
-import { MediaDetailsPage } from "@/components/movie/PageTemplates/MediaDetailsPage"
-import type { TmdbMovieDetails } from "@/types/api-response/movie";
+import { getMovieDetailsTMDB } from "@/lib/tmdb/movie";
+import { MediaDetailsPage } from "@/components/movie/PageTemplates/MediaDetailsPage";
 import { Metadata } from "next/dist/lib/metadata/types/metadata-interface";
 
-export const generateMetadata = async ({ params }: PageProps<"/movie/[id]">): Promise<Metadata> => {
+export const generateMetadata = async ({
+  params,
+}: PageProps<"/movie/[id]">): Promise<Metadata> => {
   const { id } = await params;
   const movie = await getMovieDetailsTMDB(id);
   return {
     title: `Reelhouse | ${movie.title}`,
     description: movie.overview,
   };
-}
+};
 
 const MovieDetailPage = async ({ params }: PageProps<"/movie/[id]">) => {
   const { id } = await params;
@@ -35,7 +36,7 @@ const MovieDetailPage = async ({ params }: PageProps<"/movie/[id]">) => {
       backdrops={movie.images.backdrops}
       rating={movie.rating}
     />
-  )
-}
+  );
+};
 
-export default MovieDetailPage
+export default MovieDetailPage;
