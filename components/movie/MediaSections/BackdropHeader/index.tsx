@@ -1,6 +1,6 @@
-import { BackdropImage } from "./BackdropImage"
-import { BackdropOverlay } from "./BackdropOverlay"
-import { MediaPoster } from "./MediaPoster"
+import { BackdropImage } from "../BackdropImage"
+import { BackdropOverlay } from "../BackdropOverlay"
+import { MediaPoster } from "../MediaPoster"
 import { getPrimaryBackdrop } from "@/lib/media-filters/get-primary-backdrop"
 import type { TmdbLogo, TmdbMovieDetails } from "@/types/api-response/movie";
 import { getTmdbImageUrl } from "@/lib/media-filters/get-tmdb-image-url";
