@@ -41,7 +41,7 @@ export const BackdropHeader = ({
           altText={title || original_title}
           preload
         />
-        <BackdropOverlay />
+        <BackdropOverlay className="opacity-40 md:opacity-100" />
       </div>
       <div
         className={cn(
