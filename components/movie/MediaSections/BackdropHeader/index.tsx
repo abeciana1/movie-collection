@@ -2,9 +2,10 @@ import { BackdropImage } from "./BackdropImage"
 import { BackdropOverlay } from "./BackdropOverlay"
 import { MediaPoster } from "./MediaPoster"
 import { getPrimaryBackdrop } from "@/lib/media-filters/get-primary-backdrop"
-import type { TmdbLogo } from "@/types/api-response/movie";
+import type { TmdbLogo, TmdbMovieDetails } from "@/types/api-response/movie";
 import { getTmdbImageUrl } from "@/lib/media-filters/get-tmdb-image-url";
 import { cn } from "@/lib/utils";
+import { getMovieCertification } from "@/lib/data-transform/get-movie-certification";
 
 interface BackdropHeaderProps {
   backdrop_path: string | null;
@@ -15,7 +16,7 @@ interface BackdropHeaderProps {
   logo_path: string | null;
   poster_path: string | null;
   backdrops: readonly TmdbLogo[];
-  rating: string;
+  release_dates: TmdbMovieDetails["release_dates"];
 }
 
 export const BackdropHeader = ({
@@ -24,12 +25,14 @@ export const BackdropHeader = ({
   title,
   runtime,
   release_date,
+  release_dates,
   logo_path,
   poster_path,
   backdrops,
 }: BackdropHeaderProps) => {
   const primaryBackdrop = getPrimaryBackdrop({ backdrop: backdrop_path, backdrops });
   const primaryBackdropUrl = getTmdbImageUrl(primaryBackdrop, "w1280");
+  const certification = getMovieCertification(release_dates.results);
   return (
     <section className="relative w-full">
       <div className="absolute inset-0 overflow-hidden rounded-2xl">
