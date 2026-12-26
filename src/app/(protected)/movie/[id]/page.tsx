@@ -34,7 +34,7 @@ const MovieDetailPage = async ({ params }: PageProps<"/movie/[id]">) => {
       videos={movie.videos.results}
       logos={movie.images.logos}
       backdrops={movie.images.backdrops}
-      rating={movie.rating}
+      release_dates={movie.release_dates}
     />
   );
 };
