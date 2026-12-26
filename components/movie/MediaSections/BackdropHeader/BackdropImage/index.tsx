@@ -22,7 +22,7 @@ export const BackdropImage = ({
         alt={altText || "Placeholder of an old style projector playing"}
         fill
         className={cn("object-cover object-center", className)}
-        priority={preload}
+        preload={preload}
         sizes="100vw"
       />
     </>
