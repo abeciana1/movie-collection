@@ -1,7 +1,11 @@
-import type { TmdbCastMember, TmdbMovieBelongsToCollection, TmdbVideos, TmdbLogo, TmdbMovieDetails } from "@/types/api-response/movie";
-import { getBestLogo } from "@/lib/media-filters/get-best-logo";
+import type {
+  TmdbCastMember,
+  TmdbMovieBelongsToCollection,
+  TmdbVideos,
+  TmdbLogo,
+  TmdbMovieDetails,
+} from "@/types/api-response/movie";
 import { BackdropHeader } from "@/components/movie/MediaSections/BackdropHeader";
-import { getTmdbImageUrl } from "@/lib/media-filters/get-tmdb-image-url";
 
 interface MediaDetailsPageProps {
   title: string;
@@ -42,8 +46,6 @@ export const MediaDetailsPage = ({
   backdrops,
   release_dates,
 }: MediaDetailsPageProps) => {
-  const bestLogo = getBestLogo(logos);
-  const logoPath = getTmdbImageUrl(bestLogo?.file_path || null, "original");
   return (
     <div>
       <BackdropHeader
@@ -52,7 +54,7 @@ export const MediaDetailsPage = ({
         title={title}
         runtime={runtime}
         release_date={release_date}
-        logo_path={logoPath}
+        logos={logos}
         poster_path={poster_path}
         backdrops={backdrops}
         release_dates={release_dates}
