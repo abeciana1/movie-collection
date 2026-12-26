@@ -12,10 +12,6 @@ export const generateMetadata = async ({ params }: PageProps<"/movie/[id]">): Pr
   };
 }
 
-interface MovieDetailPageParams {
-  params: Promise<{ movie: TmdbMovieDetails }>
-}
-
 const MovieDetailPage = async ({ params }: PageProps<"/movie/[id]">) => {
   const { id } = await params;
   const movie = await getMovieDetailsTMDB(id);
