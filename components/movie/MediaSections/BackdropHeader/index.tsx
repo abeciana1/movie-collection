@@ -9,6 +9,7 @@ import { getMovieCertification } from "@/lib/data-transform/get-movie-certificat
 import { MediaTitle } from "../MediaTitle"
 import { getBestLogo } from "@/lib/media-filters/get-best-logo";
 import { AdaptiveBackdropText } from "./contrast/AdaptiveBackdropText";
+import { MediaMetadata } from "@/components/movie/MediaSections/MediaMetadata"
 
 interface BackdropHeaderProps {
   backdrop_path: string | null;
@@ -77,6 +78,11 @@ export const BackdropHeader = ({
                 width={bestLogo?.width || 0}
                 className="text-inherit"
               />
+              <MediaMetadata
+                runtime={runtime}
+                release_date={release_date}
+                certification={certification}
+              />
             </AdaptiveBackdropText>
           </div>
         </div>
@@ -87,6 +93,12 @@ export const BackdropHeader = ({
           logoPath={null}
           width={0}
           height={0}
+        />
+        <MediaMetadata
+          runtime={runtime}
+          release_date={release_date}
+          certification={certification}
+          className="text-center justify-center font-semibold pt-5"
         />
       </div>
     </>
