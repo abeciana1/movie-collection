@@ -6,7 +6,6 @@ interface MediaTitleProps {
   title: string;
   logoPath: string | null;
   className?: string;
-  hidden?: boolean;
   width: number;
   height: number;
 }
@@ -15,26 +14,27 @@ export const MediaTitle = ({
   title,
   logoPath,
   className,
-  hidden = false,
   width,
-  height
+  height,
 }: MediaTitleProps) => {
   return (
-    <div>
-      {logoPath && !hidden && (
+    <Heading
+      level={1}
+      className={cn(
+        className,
+      )}
+    >
+      {logoPath ? (
         <Image
           src={logoPath}
-          alt={`${title} logo`}
+          alt={title}
           width={width}
           height={height}
-          className="object-left object-contain"
+          className="h-auto w-auto max-h-36 max-w-full object-contain object-left lg:max-w-120"
         />
+      ) : (
+        title
       )}
-      <Heading level={1} className={cn(className, {
-        "sr-only": hidden || !logoPath
-      })}>
-        {title}
-      </Heading>
-    </div>
-  )
-}
+    </Heading>
+  );
+};
