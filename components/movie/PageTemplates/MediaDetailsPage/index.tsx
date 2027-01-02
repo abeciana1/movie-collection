@@ -48,7 +48,7 @@ export const MediaDetailsPage = ({
   release_dates,
 }: MediaDetailsPageProps) => {
   return (
-    <div>
+    <div className="relative flex flex-col gap-5 md:gap-10">
       <BackdropHeader
         backdrop_path={backdrop_path}
         original_title={original_title}
