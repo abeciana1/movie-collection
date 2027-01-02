@@ -113,6 +113,7 @@ export interface TmdbCastMember {
   profile_path: string | null;
   character: string;
   known_for_department: string;
+  order: number;
 }
 
 export interface TmdbLogo {
