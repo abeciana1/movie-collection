@@ -6,9 +6,9 @@ interface MediaOverviewProps {
 
 export const MediaOverview = ({ overview }: MediaOverviewProps) => {
   return (
-    <div className="mt-5">
+    <div className="relative flex flex-col gap-2">
       <Heading level={2}>Overview</Heading>
-      <p className="mt-2 text-lg">{overview}</p>
+      <p className="mt-2 text-xl">{overview}</p>
     </div>
   )
 }
