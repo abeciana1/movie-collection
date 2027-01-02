@@ -6,6 +6,7 @@ import type {
   TmdbMovieDetails,
 } from "@/types/api-response/movie";
 import { BackdropHeader } from "@/components/movie/MediaSections/BackdropHeader";
+import { MediaOverview } from "@/components/movie/MediaSections/MediaOverview";
 
 interface MediaDetailsPageProps {
   title: string;
@@ -58,6 +59,9 @@ export const MediaDetailsPage = ({
         poster_path={poster_path}
         backdrops={backdrops}
         release_dates={release_dates}
+      />
+      <MediaOverview
+        overview={overview}
       />
     </div>
   );
