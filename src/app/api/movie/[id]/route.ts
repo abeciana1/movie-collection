@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { ApiError } from "@/lib/api-external/types";
-import { getMovieDetailsTMDB } from "@/lib/tmdb/movie";
-import type { TmdbCastMember } from "@/types/api-response/movie"
+import { getMovieDetailsTMDB } from "@/lib/tmdb/movie"
 
 export async function GET(
   _request: Request,
@@ -19,9 +18,6 @@ export async function GET(
 
   try {
     const movie = await getMovieDetailsTMDB(movieId);
-    const credits = movie.credits.cast.filter((castMember: TmdbCastMember) => {
-      return castMember.known_for_department === "Acting";
-    });
     const movieRating = movie.release_dates.results.filter(rating => {
       if (rating.iso_3166_1 === "US") {
         return rating.release_dates.find(releaseDate => releaseDate.certification);
@@ -42,7 +38,7 @@ export async function GET(
       homepage: movie.homepage,
       // "watch/providers": movie["watch/providers"].results.US,
       status: movie.status,
-      credits,
+      credits: movie.credits.cast,
       videos: movie.videos,
       images: movie.images.logos,
       backdrops: movie.images.backdrops,
