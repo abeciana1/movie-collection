@@ -9,6 +9,7 @@ import { BackdropHeader } from "@/components/movie/MediaSections/BackdropHeader"
 import { MediaOverview } from "@/components/movie/MediaSections/MediaOverview";
 import { UserWidget } from "@/components/movie/MediaSections/UserWidget"
 import { getTopCast } from "@/lib/media-filters/get-top-cast"
+import { MediaCast } from "@/components/movie/MediaSections/MediaCast"
 
 interface MediaDetailsPageProps {
   title: string;
@@ -67,6 +68,7 @@ export const MediaDetailsPage = ({
       <MediaOverview
         overview={overview}
       />
+      <MediaCast cast={topCast} />
     </div>
   );
 };
